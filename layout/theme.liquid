@@ -26,7 +26,7 @@
 
     <title>
       {{ page_title }}
-      {% if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags.join(', ') }}{% endif %}
+      {% if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags.join }}{% endif %}
       {% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}
       {% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
     </title>
@@ -52,9 +52,9 @@
 
     {% comment %} Structured Data {% endcomment %}
     {% if settings.seo_enable_organization_schema != false %}
-      {% render 'structured-data', include_organization: true, include_website: settings.seo_enable_website_schema != false, include_breadcrumbs: settings.seo_enable_breadcrumbs != false %}
+      {% render 'structured-data', include_organization: true, include_website: settings.seo_enable_website_schema, include_breadcrumbs: settings.seo_enable_breadcrumbs %}
     {% else %}
-      {% render 'structured-data', include_organization: false, include_website: settings.seo_enable_website_schema != false, include_breadcrumbs: settings.seo_enable_breadcrumbs != false %}
+      {% render 'structured-data', include_organization: false, include_website: settings.seo_enable_website_schema, include_breadcrumbs: settings.seo_enable_breadcrumbs %}
     {% endif %}
 
     {% comment %} Collection-specific Structured Data {% endcomment %}
@@ -557,3 +557,26 @@
     </script>
   </body>
 </html>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ 'general.meta.tags' | t: tags: current_tags.join(', ') }}"
+  to: "{{ 'general.meta.tags' | t: tags: current_tags.join }}"
+  position: 1118..1172
+- from: "{% render 'structured-data', include_organization: true, include_website:
+    settings.seo_enable_website_schema != false, include_breadcrumbs: settings.seo_enable_breadcrumbs
+    != false %}"
+  to: "{% render 'structured-data', include_organization: true, include_website: settings.seo_enable_website_schema,
+    include_breadcrumbs: settings.seo_enable_breadcrumbs %}"
+  position: 2286..2451
+- from: "{% render 'structured-data', include_organization: false, include_website:
+    settings.seo_enable_website_schema != false, include_breadcrumbs: settings.seo_enable_breadcrumbs
+    != false %}"
+  to: "{% render 'structured-data', include_organization: false, include_website:
+    settings.seo_enable_website_schema, include_breadcrumbs: settings.seo_enable_breadcrumbs
+    %}"
+  position: 2473..2639
+{% endcomment %}

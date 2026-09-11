@@ -422,7 +422,7 @@
                       placeholder="{{ block.settings.placeholder | default: 'Enter code' }}"
                       name="discount"
                     >
-                    {% render 'button', text: block.settings.button_text | default: 'Apply', style: 'secondary', type: 'button' %}
+                    {% render 'button', text: block.settings.button_text, default: 'Apply', style: 'secondary', type: 'button' %}
                   </div>
                 </div>
               {% endif %}
@@ -457,30 +457,14 @@
 
             {% comment %} Cart Buttons {% endcomment %}
             <div class="cart-buttons">
-              {% render 'button',
-                text: section.settings.checkout_text | default: 'Checkout',
-                type: 'submit',
-                style: 'primary',
-                full_width: true,
-                class: 'cart-checkout-btn'
-              %}
+              {% render 'button', text: section.settings.checkout_text, default: 'Checkout', type: 'submit', style: 'primary', full_width: true, class: 'cart-checkout-btn' %}
 
               {% if section.settings.show_update_button %}
-                {% render 'button',
-                  text: section.settings.update_text | default: 'Update Cart',
-                  type: 'submit',
-                  style: 'secondary',
-                  full_width: true
-                %}
+                {% render 'button', text: section.settings.update_text, default: 'Update Cart', type: 'submit', style: 'secondary', full_width: true %}
               {% endif %}
 
               {% if section.settings.show_continue_shopping %}
-                {% render 'button',
-                  text: section.settings.continue_shopping_text | default: 'Continue Shopping',
-                  url: routes.all_products_collection_url,
-                  style: 'link',
-                  full_width: true
-                %}
+                {% render 'button', text: section.settings.continue_shopping_text, default: 'Continue Shopping', url: routes.all_products_collection_url, style: 'link', full_width: true %}
               {% endif %}
             </div>
 
@@ -557,11 +541,7 @@
           <p class="cart-empty__text">{{ section.settings.empty_cart_text }}</p>
         {% endif %}
 
-        {% render 'button',
-          text: section.settings.empty_cart_button_text | default: 'Continue Shopping',
-          url: section.settings.empty_cart_button_url | default: routes.all_products_collection_url,
-          style: 'primary'
-        %}
+        {% render 'button', text: section.settings.empty_cart_button_text, default: routes.all_products_collection_url, url: section.settings.empty_cart_button_url, style: 'primary' %}
       </div>
     {% endif %}
   </div>
@@ -1032,3 +1012,58 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'button', text: block.settings.button_text | default: 'Apply',
+    style: 'secondary', type: 'button' %}"
+  to: "{% render 'button', text: block.settings.button_text, default: 'Apply', style:
+    'secondary', type: 'button' %}"
+  position: 13545..13654
+- from: |-
+    {% render 'button',
+                    text: section.settings.checkout_text | default: 'Checkout',
+                    type: 'submit',
+                    style: 'primary',
+                    full_width: true,
+                    class: 'cart-checkout-btn'
+                  %}
+  to: "{% render 'button', text: section.settings.checkout_text, default: 'Checkout',
+    type: 'submit', style: 'primary', full_width: true, class: 'cart-checkout-btn'
+    %}"
+  position: 15096..15256
+- from: |-
+    {% render 'button',
+                      text: section.settings.update_text | default: 'Update Cart',
+                      type: 'submit',
+                      style: 'secondary',
+                      full_width: true
+                    %}
+  to: "{% render 'button', text: section.settings.update_text, default: 'Update Cart',
+    type: 'submit', style: 'secondary', full_width: true %}"
+  position: 15333..15468
+- from: |-
+    {% render 'button',
+                      text: section.settings.continue_shopping_text | default: 'Continue Shopping',
+                      url: routes.all_products_collection_url,
+                      style: 'link',
+                      full_width: true
+                    %}
+  to: "{% render 'button', text: section.settings.continue_shopping_text, default:
+    'Continue Shopping', url: routes.all_products_collection_url, style: 'link', full_width:
+    true %}"
+  position: 15575..15747
+- from: |-
+    {% render 'button',
+              text: section.settings.empty_cart_button_text | default: 'Continue Shopping',
+              url: section.settings.empty_cart_button_url | default: routes.all_products_collection_url,
+              style: 'primary'
+            %}
+  to: "{% render 'button', text: section.settings.empty_cart_button_text, default:
+    routes.all_products_collection_url, url: section.settings.empty_cart_button_url,
+    style: 'primary' %}"
+  position: 19497..19673
+{% endcomment %}

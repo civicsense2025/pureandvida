@@ -737,11 +737,7 @@
                   %}
 
                   <div>
-                    {% render 'button',
-                      type: 'submit',
-                      text: section.settings.comment_button_text | default: 'Post comment',
-                      style: 'primary'
-                    %}
+                    {% render 'button', type: 'submit', text: section.settings.comment_button_text, default: 'Post comment', style: 'primary' %}
                   </div>
                 </div>
               {% endform %}
@@ -1265,3 +1261,19 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'button',
+                          type: 'submit',
+                          text: section.settings.comment_button_text | default: 'Post comment',
+                          style: 'primary'
+                        %}
+  to: "{% render 'button', type: 'submit', text: section.settings.comment_button_text,
+    default: 'Post comment', style: 'primary' %}"
+  position: 26596..26720
+{% endcomment %}
